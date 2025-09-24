@@ -1,25 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from 'react';
+import AddUser from './Components/AddUser';
+import DisplayUserList from './Components/DisplayUserList';
 
-function App() {
+const App = () => {
+  const [users, setUsers] = useState([]);
+
+  // load from localStorage
+  useEffect(() => {
+    const savedUsers = JSON.parse(localStorage.getItem('users')) || [];
+    setUsers(savedUsers);
+  }, []);
+
+  // save to localStorage whenever users change
+  useEffect(() => {
+    localStorage.setItem('users', JSON.stringify(users));
+  }, [users]);
+
+  const handleAddUser = (newUser) => {
+    setUsers(prev => [...prev, newUser]);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Employee Management</h1>
+      <AddUser onAddUser={handleAddUser} />
+      <div style={{ display: 'flex', justifyContent: 'space-around', marginTop: '20px' }}>
+        <h1>First Name</h1>
+        <h1>Last Name</h1>
+        <h1>Email</h1>
+        <h1>Department</h1>
+      </div>
+      <DisplayUserList users={users} />
     </div>
   );
-}
+};
 
 export default App;
